@@ -1,0 +1,38 @@
+{
+  "name": "discord-component-builder",
+  "version": "1.0.0",
+  "description": "Easily build Components V2 JSON payloads for use in link preview embeds or webhooks.",
+  "main": "dist/index.js",
+  "types": "dist/index.d.ts",
+  "files": [
+    "dist"
+  ],
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/duckyyylol/discord-component-builder"
+  },
+  "scripts": {
+    "test": "nodemon --exec \"npx tsx test/index.test.ts\" --ext .ts",
+    "build": "tsc -p tsconfig.json",
+    "pub": "npm run build && npm publish"
+  },
+  "author": "duckyyylol",
+  "license": "MIT",
+  "type": "module",
+  "devDependencies": {
+    "@types/express": "^5.0.6",
+    "@types/node": "^26.4.1",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0"
+  },
+  "exports": {
+    ".": {
+      "types": "./dist/index.d.ts",
+      "import": "./dist/index.js",
+      "default": "./dist/index.js"
+    }
+  },
+  "engines": {
+    "node": ">=18.0.0"
+  }
+}
