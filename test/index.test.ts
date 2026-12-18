@@ -1,3 +1,10 @@
+/*
+  IT HAS JUST OCCURRED TO ME THAT SOMEONE MIGHT READ THIS FILE
+
+  BE NICE TO ME
+
+  THE EYES OF TEXAS ARE UPON YOU
+*/
 import "dotenv/config";
 import * as _ from "../src/index.js";
 import { Components } from "../src/index.js";
