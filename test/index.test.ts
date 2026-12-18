@@ -7,7 +7,7 @@
 */
 import "dotenv/config";
 import * as _ from "../src/index.js";
-import { Components } from "../src/index.js";
+import { ButtonStyles, Components, EmbedContainerBuilder } from "../src/index.js";
 import express from "express";
 
 const env = process.env as any;
