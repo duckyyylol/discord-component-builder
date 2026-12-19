@@ -1,4 +1,4 @@
-import { TextDisplayComponent, ComponentTypes, ButtonStyles, ButtonComponent, ThumbnailComponent, OverflowMenuComponent, SectionComponent, ThumbnailSizes, MediaGalleryItem, MediaGalleryComponent, UnfurledMediaItem, FileComponent, OverflowMenuGroup, SeparatorSpacings, SeparatorComponent, Component, ActionRowComponent, CollapsibleItem, CollapsibleComponent, MenuActionItemComponent, MenuActionItemStyles, Emoji, SectionAccessoryComponent, ActionRowChildComponent, CollapsibleItemChildComponent } from "../index.js";
+import { TextDisplayComponent, ComponentTypes, ButtonStyles, ButtonComponent, ThumbnailComponent, OverflowMenuComponent, SectionComponent, ThumbnailSizes, MediaGalleryItem, MediaGalleryComponent, UnfurledMediaItem, FileComponent, OverflowMenuGroup, SeparatorSpacings, SeparatorComponent, Component, ActionRowComponent, CollapsibleItem, CollapsibleComponent, MenuActionItemComponent, MenuActionItemStyles, Emoji, SectionAccessoryComponent, ActionRowChildComponent, CollapsibleItemChildComponent, BaseSelectOption, StringSelectComponent, BaseSelectComponent, SelectStyleComponentTypes, SelectDefaultOption, ChannelTypes, ChannelSelectComponent, SelectComponentsWithDefaultOption, UserSelectComponent, RoleSelectComponent, MentionableSelectComponent, TextInputStyles, TextInputComponent, LabelChildComponent, LabelComponent, FileUploadComponent, FileType, RadioGroupOption, RadioGroupComponent, CheckboxGroupOption, CheckboxGroupComponent, CheckboxComponent, ColorPickerComponent } from "../index.js";
 
 export class Components {
   static unfurledMediaItem(url: string): UnfurledMediaItem {
@@ -45,7 +45,7 @@ export class Components {
   static file(
     file: UnfurledMediaItem,
     spoiler: boolean = false,
-    name?: string,
+    name?: string | null,
   ): FileComponent {
     let toReturn: FileComponent = { type: ComponentTypes.FILE, file, spoiler };
     if (name) toReturn.name = name;
@@ -98,7 +98,7 @@ export class Components {
   static collapsibleItem(
     label: string,
     components: CollapsibleItemChildComponent[],
-    description?: string,
+    description?: string | null,
     expanded: boolean = false,
   ): CollapsibleItem {
     let toReturn: CollapsibleItem = { components, label, expanded };
@@ -121,7 +121,7 @@ export class Components {
     return toReturn;
   }
 
-  static menuActionItem(label: string, style: MenuActionItemStyles = MenuActionItemStyles.DEFAULT, description?: string, url?: string, emoji?: Emoji, custom_id?: string, disabled: boolean = false): MenuActionItemComponent {
+  static menuActionItem(label: string, style: MenuActionItemStyles = MenuActionItemStyles.DEFAULT, description?: string | null, url?: string | null, emoji?: Emoji | null, custom_id?: string | null, disabled: boolean = false): MenuActionItemComponent {
     let toReturn: MenuActionItemComponent = { type: ComponentTypes.MENU_ACTION_ITEM, label, style, disabled };
 
     if (description) toReturn.description = description;
@@ -132,16 +132,14 @@ export class Components {
     return toReturn;
   }
 
-  static linkMenuActionItem(label: string, url: string, description?: string, emoji?: Emoji, disabled: boolean = false): MenuActionItemComponent {
+  static linkMenuActionItem(label: string, url: string, description?: string | null, emoji?: Emoji | null, disabled: boolean = false): MenuActionItemComponent {
     return this.menuActionItem(label, MenuActionItemStyles.LINK, description, url, emoji, null, disabled);
   }
-
-
 
   static mediaGalleryItem(
     url: string,
     spoiler: boolean = false,
-    description?: string,
+    description?: string | null,
   ): MediaGalleryItem {
     let toReturn: MediaGalleryItem = {
       media: this.unfurledMediaItem(url),
@@ -150,5 +148,84 @@ export class Components {
     if (description) toReturn.description = description;
 
     return toReturn;
+  }
+
+  static selectOption(label: string, value: string, description?: string | null, emoji?: Emoji | null, is_default: boolean = false): BaseSelectOption {
+    let toReturn: BaseSelectOption = {
+      label,
+      value
+    };
+
+    if (description) toReturn.description = description;
+    if (emoji) toReturn.emoji = emoji;
+    if (is_default) toReturn.default = is_default;
+
+    return toReturn;
+  }
+
+  static select<T extends SelectStyleComponentTypes>(type: T, custom_id: string, options: BaseSelectOption[], placeholder?: string | null, min_values: number = 1, max_values: number = 1, required: boolean = true, disabled: boolean = false, default_values: SelectDefaultOption[] | null = [], channel_types?: ChannelTypes[] | null): BaseSelectComponent {
+    let toReturn: BaseSelectComponent = { type, custom_id, options, placeholder, min_values, max_values, required, disabled };
+    if (channel_types) {
+      (toReturn as ChannelSelectComponent).channel_types = channel_types;
+    }
+    if (default_values) (toReturn as SelectComponentsWithDefaultOption).default_values = default_values;
+    return toReturn;
+  }
+
+  static stringSelect(custom_id: string, options: BaseSelectOption[], placeholder?: string | null, min_values: number = 1, max_values: number = 1, required: boolean = true, disabled: boolean = false): StringSelectComponent {
+    return this.select<ComponentTypes.STRING_SELECT>(ComponentTypes.STRING_SELECT, custom_id, options, placeholder, min_values, max_values, required, disabled);
+  }
+
+  static userSelect(custom_id: string, options: BaseSelectOption[], placeholder?: string | null, min_values: number = 1, max_values: number = 1, required: boolean = true, disabled: boolean = false, default_values: SelectDefaultOption[] = []): UserSelectComponent {
+    return this.select<ComponentTypes.USER_SELECT>(ComponentTypes.USER_SELECT, custom_id, options, placeholder, min_values, max_values, required, disabled, default_values);
+  }
+
+  static roleSelect(custom_id: string, options: BaseSelectOption[], placeholder?: string | null, min_values: number = 1, max_values: number = 1, required: boolean = true, disabled: boolean = false, default_values: SelectDefaultOption[] = []): RoleSelectComponent {
+    return this.select<ComponentTypes.ROLE_SELECT>(ComponentTypes.ROLE_SELECT, custom_id, options, placeholder, min_values, max_values, required, disabled, default_values);
+  }
+
+  static mentionableSelect(custom_id: string, options: BaseSelectOption[], placeholder?: string | null, min_values: number = 1, max_values: number = 1, required: boolean = true, disabled: boolean = false, default_values: SelectDefaultOption[] = []): MentionableSelectComponent {
+    return this.select<ComponentTypes.MENTIONABLE_SELECT>(ComponentTypes.MENTIONABLE_SELECT, custom_id, options, placeholder, min_values, max_values, required, disabled, default_values);
+  }
+
+  static channelSelect(custom_id: string, options: BaseSelectOption[], placeholder?: string | null, min_values: number = 1, max_values: number = 1, required: boolean = true, disabled: boolean = false, default_values: SelectDefaultOption[] = [], channel_types?: ChannelTypes[] | null): ChannelSelectComponent {
+    return this.select<ComponentTypes.CHANNEL_SELECT>(ComponentTypes.CHANNEL_SELECT, custom_id, options, placeholder, min_values, max_values, required, disabled, default_values, channel_types);
+  }
+
+  static textInput(style: TextInputStyles, custom_id: string, min_length: number = 1, max_length: number = 4000, required: boolean = true, value?: string | null, placeholder?: string | null): TextInputComponent {
+    return { type: ComponentTypes.TEXT_INPUT, custom_id, style, min_length, max_length, required, value, placeholder };
+  }
+
+  static label(label: string, component: LabelChildComponent, description?: string | null): LabelComponent {
+    return { type: ComponentTypes.LABEL, label, component, description };
+  }
+
+  static fileUpload(custom_id: string, min_values: number = 1, max_values: number = 1, required: boolean = true, file_types?: FileType[] | null): FileUploadComponent {
+    return { type: ComponentTypes.FILE_UPLOAD, custom_id, min_values, max_values, required, file_types };
+  }
+
+  static radioOption(label: string, value: string, description?: string | null, is_default: boolean = false): RadioGroupOption {
+    return { label, value, description, default: is_default };
+  }
+
+  static checkboxOption(label: string, value: string, description?: string | null, is_default: boolean = false): CheckboxGroupOption {
+    return { label, value, description, default: is_default };
+  }
+
+  static radioGroup(custom_id: string, options: RadioGroupOption[], required: boolean = true): RadioGroupComponent {
+    return { type: ComponentTypes.RADIO_GROUP, custom_id, options, required };
+  }
+
+  static checkbox(custom_id: string, is_default: boolean = false): CheckboxComponent {
+    return { type: ComponentTypes.CHECKBOX, custom_id, default: is_default };
+  }
+
+  static checkboxGroup(custom_id: string, options: CheckboxGroupOption[], min_values: number = 1, max_values: number = 1, required: boolean = true): CheckboxGroupComponent {
+    return { type: ComponentTypes.CHECKBOX_GROUP, custom_id, options, min_values, max_values, required };
+  }
+
+  // blurple my beloved
+  static colorPicker(custom_id: string, required: boolean = true, default_color: number = 0x7289DA): ColorPickerComponent {
+    return { type: ComponentTypes.COLOR_PICKER, custom_id, required, default: default_color };
   }
 }

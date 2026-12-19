@@ -1,3 +1,5 @@
+import { BaseSelectOption } from "./modal.types.js";
+
 export enum ComponentTypes {
   ACTION_ROW = 1,
   BUTTON = 2,
@@ -76,6 +78,50 @@ export type SelectStyleComponentTypes =
   | ComponentTypes.CHANNEL_SELECT
   | ComponentTypes.MENTIONABLE_SELECT;
 
+export type SelectComponentsWithDefaultOption =
+  | UserSelectComponent
+  | RoleSelectComponent
+  | ChannelSelectComponent
+  | MentionableSelectComponent;
+
+export type ModalChildComponent =
+  | StringSelectComponent
+  | UserSelectComponent
+  | ChannelSelectComponent
+  | MentionableSelectComponent
+  | RoleSelectComponent
+  | TextInputComponent
+  | TextDisplayComponent
+  | LabelComponent
+  | FileUploadComponent
+  | RadioGroupComponent
+  | CheckboxGroupComponent
+  | CheckboxComponent
+  | ColorPickerComponent;
+
+export type FileType =
+  | "image"
+  | "video"
+  | "audio"
+  | ".png"
+  | ".gif"
+  | ".jpg"
+  | ".jpeg"
+  | ".jfif"
+  | ".webp"
+  | ".avif"
+  | ".mp4"
+  | ".mov"
+  | ".qt"
+  | ".webm"
+  | ".mp3"
+  | ".m4a"
+  | ".wav"
+  | ".ogg"
+  | ".opus"
+  | ".flac"
+  | string;
+
 export enum ChannelTypes {
   GUILD_TEXT = 0,
   DM = 1,
@@ -125,9 +171,9 @@ export enum MenuActionItemStyles {
 }
 
 export interface Emoji {
-  id?: string;
-  name?: string;
-  animated?: boolean;
+  id?: string | null;
+  name?: string | null;
+  animated?: boolean | null;
 }
 
 export interface UnfurledMediaItem {
@@ -136,16 +182,8 @@ export interface UnfurledMediaItem {
 
 export interface MediaGalleryItem {
   media: UnfurledMediaItem;
-  description?: string;
-  spoiler?: boolean;
-}
-
-export interface SelectOption {
-  label: string;
-  value: string;
-  description?: string;
-  emoji?: Emoji;
-  default?: boolean;
+  description?: string | null;
+  spoiler?: boolean | null;
 }
 
 export interface SelectDefaultOption {
@@ -155,38 +193,38 @@ export interface SelectDefaultOption {
 
 export interface CollapsibleItem {
   label: string;
-  description?: string;
-  expanded?: boolean;
+  description?: string | null;
+  expanded?: boolean | null;
   components: CollapsibleItemChildComponent[];
 }
 
 export interface RadioGroupOption {
   value: string;
   label: string;
-  description?: string;
-  default?: boolean;
+  description?: string | null;
+  default?: boolean | null;
 }
 
 export interface CheckboxGroupOption extends RadioGroupOption {}
 
 export interface OverflowMenuGroup {
-  label?: string;
+  label?: string | null;
   components: MenuActionItemComponent[];
 }
 
 export interface Component<T extends ComponentTypes> {
   type: T;
-  id?: number;
+  id?: number | null;
 }
 
 export interface BaseSelectComponent extends Component<SelectStyleComponentTypes> {
   custom_id: string;
-  options: SelectOption[];
-  placeholder?: string;
-  min_values?: number;
-  max_values?: number;
-  required?: boolean;
-  disabled?: boolean;
+  options: BaseSelectOption[];
+  placeholder?: string | null;
+  min_values?: number | null;
+  max_values?: number | null;
+  required?: boolean | null;
+  disabled?: boolean | null;
 }
 
 export interface MetaData {
@@ -195,14 +233,14 @@ export interface MetaData {
 
 export interface PartialWebhookPayload {
   flags: number;
-  username?: string;
-  avatar_url?: string;
+  username?: string | null;
+  avatar_url?: string | null;
   components: Component<any>[];
 }
 
 export interface ContainerComponent extends Component<ComponentTypes.CONTAINER> {
-  accent_color?: number;
-  spoiler?: boolean;
+  accent_color?: number | null;
+  spoiler?: boolean | null;
   components: ContainerChildComponent[];
 }
 
@@ -212,23 +250,23 @@ export interface MediaGalleryComponent extends Component<ComponentTypes.MEDIA_GA
 
 export interface ThumbnailComponent extends Component<ComponentTypes.THUMBNAIL> {
   media: UnfurledMediaItem;
-  description?: string;
-  spoiler?: boolean;
-  size?: ThumbnailSizes;
+  description?: string | null;
+  spoiler?: boolean | null;
+  size?: ThumbnailSizes | null;
 }
 
 export interface ButtonComponent extends Component<ComponentTypes.BUTTON> {
   style: ButtonStyles;
-  label?: string;
-  emoji?: Partial<Emoji>;
-  custom_id?: string;
-  url?: string;
-  disabled?: boolean;
+  label?: string | null;
+  emoji?: Emoji | null;
+  custom_id?: string | null;
+  url?: string | null;
+  disabled?: boolean | null;
 }
 
 export interface SeparatorComponent extends Component<ComponentTypes.SEPARATOR> {
-  divider?: boolean;
-  spacing?: SeparatorSpacings;
+  divider?: boolean | null;
+  spacing?: SeparatorSpacings | null;
 }
 
 export interface SectionComponent extends Component<ComponentTypes.SECTION> {
@@ -247,36 +285,36 @@ export interface ActionRowComponent extends Component<ComponentTypes.ACTION_ROW>
 export interface StringSelectComponent extends BaseSelectComponent {}
 
 export interface UserSelectComponent extends BaseSelectComponent {
-  default_values?: SelectDefaultOption[];
+  default_values?: SelectDefaultOption[] | null;
 }
 
 export interface RoleSelectComponent extends BaseSelectComponent {
-  default_values?: SelectDefaultOption[];
+  default_values?: SelectDefaultOption[] | null;
 }
 
 export interface ChannelSelectComponent extends BaseSelectComponent {
-  default_values?: SelectDefaultOption[];
-  channel_types?: ChannelTypes[];
+  default_values?: SelectDefaultOption[] | null;
+  channel_types?: ChannelTypes[] | null;
 }
 
 export interface MentionableSelectComponent extends BaseSelectComponent {
-  default_values?: SelectDefaultOption[];
+  default_values?: SelectDefaultOption[] | null;
 }
 
 export interface TextInputComponent extends Component<ComponentTypes.TEXT_INPUT> {
   custom_id: string;
   style: TextInputStyles;
-  min_length?: number;
-  max_length?: number;
-  required?: boolean;
-  value?: string;
-  placeholder?: string;
+  min_length?: number | null;
+  max_length?: number | null;
+  required?: boolean | null;
+  value?: string | null;
+  placeholder?: string | null;
 }
 
 export interface FileComponent extends Component<ComponentTypes.FILE> {
   file: UnfurledMediaItem;
-  spoiler?: boolean;
-  name?: string;
+  spoiler?: boolean | null;
+  name?: string | null;
 }
 
 export interface CollapsibleComponent extends Component<ComponentTypes.COLLAPSIBLE> {
@@ -285,67 +323,45 @@ export interface CollapsibleComponent extends Component<ComponentTypes.COLLAPSIB
 
 export interface LabelComponent extends Component<ComponentTypes.LABEL> {
   label: string;
-  description?: string;
+  description?: string | null;
   component: LabelChildComponent;
 }
 
 export interface FileUploadComponent extends Component<ComponentTypes.FILE_UPLOAD> {
   custom_id: string;
-  min_values?: number;
-  max_values?: number;
-  required?: boolean;
-  file_types?: (
-    | "image"
-    | "video"
-    | "audio"
-    | ".png"
-    | ".gif"
-    | ".jpg"
-    | ".jpeg"
-    | ".jfif"
-    | ".webp"
-    | ".avif"
-    | ".mp4"
-    | ".mov"
-    | ".qt"
-    | ".webm"
-    | ".mp3"
-    | ".m4a"
-    | ".wav"
-    | ".ogg"
-    | ".opus"
-    | ".flac"
-    | string
-  )[];
+  min_values?: number | null;
+  max_values?: number | null;
+  required?: boolean | null;
+  file_types?: FileType[] | null;
 }
 
 export interface RadioGroupComponent extends Component<ComponentTypes.RADIO_GROUP> {
   custom_id: string;
   options: RadioGroupOption[];
-  required?: boolean;
+  required?: boolean | null;
 }
 
 export interface CheckboxGroupComponent extends Component<ComponentTypes.CHECKBOX_GROUP> {
   custom_id: string;
   options: CheckboxGroupOption[];
-  min_values?: number;
-  max_values?: number;
-  required?: boolean;
+  min_values?: number | null;
+  max_values?: number | null;
+  required?: boolean | null;
 }
 
 export interface CheckboxComponent extends Component<ComponentTypes.CHECKBOX> {
   custom_id: string;
-  default?: boolean;
+  default?: boolean | null;
 }
 
 export interface MenuActionItemComponent extends Component<ComponentTypes.MENU_ACTION_ITEM> {
-  custom_id?: string;
+  custom_id?: string | null;
   label: string;
-  style?: MenuActionItemStyles;
-  description?: string;
-  url?: string;
-  emoji?: Emoji;
-  disabled?: boolean;
+  style?: MenuActionItemStyles | null;
+  description?: string | null;
+  url?: string | null;
+  emoji?: Emoji | null;
+  disabled?: boolean | null;
 }
 
 export interface OverflowMenuComponent extends Component<ComponentTypes.OVERFLOW_MENU> {
@@ -354,6 +370,6 @@ export interface OverflowMenuComponent extends Component<ComponentTypes.OVERFLOW
 
 export interface ColorPickerComponent extends Component<ComponentTypes.COLOR_PICKER> {
   custom_id: string;
-  required?: boolean;
-  default?: number;
+  required?: boolean | null;
+  default?: number | null;
 }

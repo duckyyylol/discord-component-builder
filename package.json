@@ -12,7 +12,8 @@
     "url": "https://github.com/duckyyylol/discord-component-builder"
   },
   "scripts": {
-    "test": "nodemon --exec \"npx tsx test/index.test.ts\" --ext .ts",
+    "test:embeds": "nodemon --exec \"npx tsx examples/component-link-previews-with-express/index.ts\" --ext .ts",
+    "test:bot": "nodemon --exec \"npx tsx examples/modal-interactions-with-disgroove/index.ts\" --ext .ts",
     "build": "tsc -p tsconfig.json",
     "pub": "npm run build && npm publish"
   },
@@ -22,6 +23,7 @@
   "devDependencies": {
     "@types/express": "^5.0.6",
     "@types/node": "^26.4.1",
+    "disgroove": "^3.0.2",
     "dotenv": "^18.0.10",
     "express": "^5.3.0"
   },

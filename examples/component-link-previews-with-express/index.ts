@@ -6,8 +6,8 @@
   THE EYES OF TEXAS ARE UPON YOU
 */
 import "dotenv/config";
-import * as _ from "../src/index.js";
-import { ButtonStyles, Components, EmbedContainerBuilder } from "../src/index.js";
+import * as _ from "../../src/index.js";
+import { ButtonStyles, Components, EmbedContainerBuilder } from "../../src/index.js";
 import express from "express";
 
 const env = process.env as any;
@@ -48,8 +48,8 @@ function buildContainer(): _.EmbedContainerBuilder {
 
   container.addOverflowMenuAccessorySection("-# Ducky Radio", [
     Components.overflowMenuGroup([
-      Components.linkMenuActionItem("Ducky Radio Source Code", "https://ducky.wiki/travel/github/radio", undefined, {name: "💿"}),
-      Components.linkMenuActionItem("Made by Ducky", "https://ducky.wiki", undefined, {name: "🦆"}),
+      Components.linkMenuActionItem("Ducky Radio Source Code", "https://ducky.wiki/travel/github/radio", "Enter the Microsloppy World of GitHub", {name: "💿"}),
+      Components.linkMenuActionItem("Made by Ducky", "https://ducky.wiki", "Close enough to a mad scientist to raise eyebrows...", {name: "🦆"}),
     ], "About Ducky Radio")
   ])
 
