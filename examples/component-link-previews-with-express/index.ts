@@ -12,7 +12,7 @@ import express from "express";
 const env = process.env as any;
 const app = express();
 const PORT = 5173;
-const APP_URL = process.env.URL || `http://localhost:${PORT}`
+const APP_URL = env.URL || `http://localhost:${PORT}`
 
 app.use(express.json());
 

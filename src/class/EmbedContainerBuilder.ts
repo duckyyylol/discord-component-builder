@@ -1,3 +1,4 @@
+import { randomUUID } from "crypto";
 import {
   ActionRowChildComponent,
   ButtonStyles,
@@ -20,7 +21,7 @@ export class EmbedContainerBuilder {
 
   constructor() {
     this.data = {
-      component: { type: ComponentTypes.CONTAINER, components: [] },
+      component: { type: ComponentTypes.CONTAINER, uid: randomUUID(), components: [] },
     };
   }
 

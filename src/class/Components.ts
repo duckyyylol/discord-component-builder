@@ -1,3 +1,4 @@
+import { randomUUID } from "crypto";
 import { TextDisplayComponent, ComponentTypes, ButtonStyles, ButtonComponent, ThumbnailComponent, OverflowMenuComponent, SectionComponent, ThumbnailSizes, MediaGalleryItem, MediaGalleryComponent, UnfurledMediaItem, FileComponent, OverflowMenuGroup, SeparatorSpacings, SeparatorComponent, Component, ActionRowComponent, CollapsibleItem, CollapsibleComponent, MenuActionItemComponent, MenuActionItemStyles, Emoji, SectionAccessoryComponent, ActionRowChildComponent, CollapsibleItemChildComponent, BaseSelectOption, StringSelectComponent, BaseSelectComponent, SelectStyleComponentTypes, SelectDefaultOption, ChannelTypes, ChannelSelectComponent, SelectComponentsWithDefaultOption, UserSelectComponent, RoleSelectComponent, MentionableSelectComponent, TextInputStyles, TextInputComponent, LabelChildComponent, LabelComponent, FileUploadComponent, FileType, RadioGroupOption, RadioGroupComponent, CheckboxGroupOption, CheckboxGroupComponent, CheckboxComponent, ColorPickerComponent } from "../index.js";
 
 export class Components {
@@ -6,18 +7,18 @@ export class Components {
   }
 
   static textDisplay(content: string): TextDisplayComponent {
-    return { type: ComponentTypes.TEXT_DISPLAY, content };
+    return { uid: randomUUID(), type: ComponentTypes.TEXT_DISPLAY, content };
   }
 
   static button(style: ButtonStyles, data: Partial<ButtonComponent>): ButtonComponent {
-    return { type: ComponentTypes.BUTTON, style, ...data };
+    return { uid: randomUUID(), type: ComponentTypes.BUTTON, style, ...data };
   }
 
   static section(
     accessory: SectionAccessoryComponent,
     content: string,
   ): SectionComponent {
-    return {
+    return {uid: randomUUID(),
       type: ComponentTypes.SECTION,
       accessory,
       components: [this.textDisplay(content)],
@@ -30,7 +31,7 @@ export class Components {
     spoiler: boolean = false,
   ): ThumbnailComponent {
     return {
-      type: ComponentTypes.THUMBNAIL,
+      uid: randomUUID(), type: ComponentTypes.THUMBNAIL,
       media: { url: url.toString() },
       size,
       spoiler,
@@ -39,7 +40,7 @@ export class Components {
 
 
   static mediaGallery(items: MediaGalleryItem[]): MediaGalleryComponent {
-    return { type: ComponentTypes.MEDIA_GALLERY, items };
+    return { uid: randomUUID(), type: ComponentTypes.MEDIA_GALLERY, items };
   }
 
   static file(
@@ -47,7 +48,7 @@ export class Components {
     spoiler: boolean = false,
     name?: string | null,
   ): FileComponent {
-    let toReturn: FileComponent = { type: ComponentTypes.FILE, file, spoiler };
+    let toReturn: FileComponent = { uid: randomUUID(), type: ComponentTypes.FILE, file, spoiler };
     if (name) toReturn.name = name;
     return toReturn;
   }
@@ -86,13 +87,13 @@ export class Components {
     spacing: SeparatorSpacings = SeparatorSpacings.LARGE,
     showDivider: boolean = true,
   ): SeparatorComponent {
-    return { type: ComponentTypes.SEPARATOR, spacing, divider: showDivider };
+    return { uid: randomUUID(), type: ComponentTypes.SEPARATOR, spacing, divider: showDivider };
   }
 
   static actionRow(
     components: ActionRowChildComponent[],
   ): ActionRowComponent {
-    return { type: ComponentTypes.ACTION_ROW, components };
+    return { uid: randomUUID(), type: ComponentTypes.ACTION_ROW, components };
   }
 
   static collapsibleItem(
@@ -107,11 +108,11 @@ export class Components {
   }
 
   static collapsible(items: CollapsibleItem[]): CollapsibleComponent {
-    return { type: ComponentTypes.COLLAPSIBLE, items };
+    return { uid: randomUUID(), type: ComponentTypes.COLLAPSIBLE, items };
   }
 
   static overflowMenu(groups: OverflowMenuGroup[]): OverflowMenuComponent {
-    return { type: ComponentTypes.OVERFLOW_MENU, groups };
+    return { uid: randomUUID(), type: ComponentTypes.OVERFLOW_MENU, groups };
   }
 
   static overflowMenuGroup(components: MenuActionItemComponent[], label?: string): OverflowMenuGroup {
@@ -122,7 +123,7 @@ export class Components {
   }
 
   static menuActionItem(label: string, style: MenuActionItemStyles = MenuActionItemStyles.DEFAULT, description?: string | null, url?: string | null, emoji?: Emoji | null, custom_id?: string | null, disabled: boolean = false): MenuActionItemComponent {
-    let toReturn: MenuActionItemComponent = { type: ComponentTypes.MENU_ACTION_ITEM, label, style, disabled };
+    let toReturn: MenuActionItemComponent = { uid: randomUUID(), type: ComponentTypes.MENU_ACTION_ITEM, label, style, disabled };
 
     if (description) toReturn.description = description;
     if (custom_id) toReturn.custom_id = custom_id;
@@ -164,7 +165,7 @@ export class Components {
   }
 
   static select<T extends SelectStyleComponentTypes>(type: T, custom_id: string, options: BaseSelectOption[], placeholder?: string | null, min_values: number = 1, max_values: number = 1, required: boolean = true, disabled: boolean = false, default_values: SelectDefaultOption[] | null = [], channel_types?: ChannelTypes[] | null): BaseSelectComponent {
-    let toReturn: BaseSelectComponent = { type, custom_id, options, placeholder, min_values, max_values, required, disabled };
+    let toReturn: BaseSelectComponent = { uid: randomUUID(), type, custom_id, options, placeholder, min_values, max_values, required, disabled };
     if (channel_types) {
       (toReturn as ChannelSelectComponent).channel_types = channel_types;
     }
@@ -193,15 +194,15 @@ export class Components {
   }
 
   static textInput(style: TextInputStyles, custom_id: string, min_length: number = 1, max_length: number = 4000, required: boolean = true, value?: string | null, placeholder?: string | null): TextInputComponent {
-    return { type: ComponentTypes.TEXT_INPUT, custom_id, style, min_length, max_length, required, value, placeholder };
+    return { uid: randomUUID(), type: ComponentTypes.TEXT_INPUT, custom_id, style, min_length, max_length, required, value, placeholder };
   }
 
   static label(label: string, component: LabelChildComponent, description?: string | null): LabelComponent {
-    return { type: ComponentTypes.LABEL, label, component, description };
+    return { uid: randomUUID(), type: ComponentTypes.LABEL, label, component, description };
   }
 
   static fileUpload(custom_id: string, min_values: number = 1, max_values: number = 1, required: boolean = true, file_types?: FileType[] | null): FileUploadComponent {
-    return { type: ComponentTypes.FILE_UPLOAD, custom_id, min_values, max_values, required, file_types };
+    return { uid: randomUUID(), type: ComponentTypes.FILE_UPLOAD, custom_id, min_values, max_values, required, file_types };
   }
 
   static radioOption(label: string, value: string, description?: string | null, is_default: boolean = false): RadioGroupOption {
@@ -213,19 +214,19 @@ export class Components {
   }
 
   static radioGroup(custom_id: string, options: RadioGroupOption[], required: boolean = true): RadioGroupComponent {
-    return { type: ComponentTypes.RADIO_GROUP, custom_id, options, required };
+    return { uid: randomUUID(), type: ComponentTypes.RADIO_GROUP, custom_id, options, required };
   }
 
   static checkbox(custom_id: string, is_default: boolean = false): CheckboxComponent {
-    return { type: ComponentTypes.CHECKBOX, custom_id, default: is_default };
+    return { uid: randomUUID(), type: ComponentTypes.CHECKBOX, custom_id, default: is_default };
   }
 
   static checkboxGroup(custom_id: string, options: CheckboxGroupOption[], min_values: number = 1, max_values: number = 1, required: boolean = true): CheckboxGroupComponent {
-    return { type: ComponentTypes.CHECKBOX_GROUP, custom_id, options, min_values, max_values, required };
+    return { uid: randomUUID(), type: ComponentTypes.CHECKBOX_GROUP, custom_id, options, min_values, max_values, required };
   }
 
   // blurple my beloved
   static colorPicker(custom_id: string, required: boolean = true, default_color: number = 0x7289DA): ColorPickerComponent {
-    return { type: ComponentTypes.COLOR_PICKER, custom_id, required, default: default_color };
+    return { uid: randomUUID(), type: ComponentTypes.COLOR_PICKER, custom_id, required, default: default_color };
   }
 }

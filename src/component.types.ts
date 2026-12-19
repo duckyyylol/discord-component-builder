@@ -215,6 +215,7 @@ export interface OverflowMenuGroup {
 export interface Component<T extends ComponentTypes> {
   type: T;
   id?: number | null;
+  uid: string;
 }
 
 export interface BaseSelectComponent extends Component<SelectStyleComponentTypes> {
