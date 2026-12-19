@@ -6,7 +6,6 @@
   THE EYES OF TEXAS ARE UPON YOU
 */
 import "dotenv/config";
-import * as _ from "../../src/index.js";
 import { ButtonStyles, Components, EmbedContainerBuilder } from "../../src/index.js";
 import express from "express";
 
@@ -17,41 +16,22 @@ const APP_URL = process.env.URL || `http://localhost:${PORT}`
 
 app.use(express.json());
 
-let history: DuckyRadioTrack[] = [];
 
-interface DuckyRadioTrack { id: string; album: string; artist: string; genres: string[] | null; imageUrl: string; lastPlayedTimestamp: number; title: string; total_plays: number; trackUrl: string; };
+function buildContainer(): EmbedContainerBuilder {
+  const container = new EmbedContainerBuilder().setAccentColor(0x7289DA);
 
-setInterval(async () => {
-  const res = await fetch(env.DEV_API_URL);
-  if (res.ok) {
-    try {
-      const tracks: Record<string, DuckyRadioTrack> = await res.json();
-      history = Object.values(tracks).sort((a, b) => b.total_plays - a.total_plays).slice(0, 3);
-    } catch (e) { }
-  }
-}, 1e3);
-
-function buildContainer(): _.EmbedContainerBuilder {
-  const container = new _.EmbedContainerBuilder();
-
-  container.addThumbnailAccessorySection("## Ducky Radio\n-# Most popular tracks", new URL("https://files.ducky.wiki/share/public_assets/ducky/icons/radio.webp"), _.ThumbnailSizes.MEDIUM)
-
-  container.addSeparator(_.SeparatorSpacings.LARGE, false);
-
-  container.addCollapsible(history.map((track, i) => {
-    const title = decodeURIComponent(track.title);
-    const artist = decodeURIComponent(track.artist);
-    const album = decodeURIComponent(track.album);
-
-    return Components.collapsibleItem(`${i+1}. ${title} – ${artist}`, [Components.thumbnailAccessorySection(`### ${track?.album ? title : `${title} – ${artist}`}\n${track?.album ? `${artist} - *${album}*` : ""}\n> -# Last played <t:${Math.floor(track.lastPlayedTimestamp / 1000)}:R> | **${track.total_plays.toLocaleString()} Total Play${track.total_plays === 1 ? "" : "s"}**\n> -# [View Track](${track.trackUrl})`, new URL(track?.imageUrl || "https://files.ducky.wiki/share/public_assets/ducky/icons/radio.webp"))]);
-  }))
-
-  container.addOverflowMenuAccessorySection("-# Ducky Radio", [
-    Components.overflowMenuGroup([
-      Components.linkMenuActionItem("Ducky Radio Source Code", "https://ducky.wiki/travel/github/radio", "Enter the Microsloppy World of GitHub", {name: "💿"}),
-      Components.linkMenuActionItem("Made by Ducky", "https://ducky.wiki", "Close enough to a mad scientist to raise eyebrows...", {name: "🦆"}),
-    ], "About Ducky Radio")
-  ])
+  container.addTextDisplay(`Hello World!`).addActionRow([
+    Components.button(ButtonStyles.LINK, {
+      label: "Google It!",
+      url: "https://google.com"
+    }),
+    Components.overflowMenu([
+      Components.overflowMenuGroup([
+        Components.linkMenuActionItem("duckyyylol/discord-component-builder", "https://github.com/duckyyylol/discord-component-builder", "Source Code", { name: "📁" }),
+        Components.linkMenuActionItem("Example Snippet", "https://github.com/duckyyylol/discord-component-builder/blob/main/examples/component-link-previews-with-express/index.ts"),
+      ])
+    ])
+  ]);
 
   return container;
 }
