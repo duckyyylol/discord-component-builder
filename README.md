@@ -12,9 +12,24 @@ Easily build JSON payloads for Discord webhooks/link preview embeds using Compon
 > - [Overflow Menu](https://docs.discord.com/developers/components/reference#overflow-menu) + [Menu Action Item](https://docs.discord.com/developers/components/reference#menu-action-item) **Added December 17 2026**
 > - [Collapsible](https://docs.discord.com/developers/components/reference#collapsible) **Added December 17 2026**
 
+### Also Supports Modals with `ModalBuilder`
+> - [String Select](https://docs.discord.com/developers/components/reference#string-select)
+> - [User Select](https://docs.discord.com/developers/components/reference#user-select)
+> - [Channel Select](https://docs.discord.com/developers/components/reference#channel-select)
+> - [Mentionable Select](https://docs.discord.com/developers/components/reference#mentionable-select)
+> - [Role Select](https://docs.discord.com/developers/components/reference#role-select)
+> - [Text Input](https://docs.discord.com/developers/components/reference#text-input)
+> - [Text Display](https://docs.discord.com/developers/components/reference#text-display)
+> - [Label](https://docs.discord.com/developers/components/reference#label)
+> - [File Upload](https://docs.discord.com/developers/components/reference#file-upload)
+> - [Radio Group](https://docs.discord.com/developers/components/reference#radio-group)
+> - [Checkbox Group](https://docs.discord.com/developers/components/reference#checkbox-group)
+> - [Checkbox](https://docs.discord.com/developers/components/reference#checkbox)
+> - [Color Picker](https://docs.discord.com/developers/components/reference#color-picker)
+
+
 Originally built for [component link preview embeds](https://docs.discord.com/developers/link-previews/component-embeds)
 
-\*\*I will probably add more non-layout components, such as selects and modals, as time goes on and the need for them arises. I maintain this package mostly for my own personal use, though **issues and pull requests are welcome. Just keep your AI away from my repo, please.**
 
 ## Installation & First Time Use
 Install the package from NPM
