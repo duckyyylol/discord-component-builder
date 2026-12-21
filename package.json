@@ -1,6 +1,6 @@
 {
   "name": "discord-component-builder",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "description": "Easily build Components V2 JSON payloads for use in link preview embeds or webhooks. Now supports modals.",
   "main": "dist/index.js",
   "types": "dist/index.d.ts",
