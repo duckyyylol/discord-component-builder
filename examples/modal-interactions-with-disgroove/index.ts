@@ -106,13 +106,11 @@ client.once("interactionCreate", async (interaction) => {
       "Do you want to open the example modal?",
       [
         _.Components.overflowMenuGroup([
-          _.Components.menuActionItem(
+          _.Components.dangerMenuActionItem(
             "Yes",
-            _.MenuActionItemStyles.DANGER,
+            "open-example-modal",
             "Open the modal. No going back.",
             null,
-            null,
-            "open-example-modal"
           ),
         ]),
       ],

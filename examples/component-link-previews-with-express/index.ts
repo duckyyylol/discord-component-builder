@@ -6,7 +6,7 @@
   THE EYES OF TEXAS ARE UPON YOU
 */
 import "dotenv/config";
-import { ButtonStyles, Components, EmbedContainerBuilder } from "../../src/index.js";
+import { Components, EmbedContainerBuilder } from "../../src/index.js";
 import express from "express";
 
 const env = process.env as any;
@@ -21,7 +21,7 @@ function buildContainer(): EmbedContainerBuilder {
   const container = new EmbedContainerBuilder().setAccentColor(0x7289DA);
 
   container.addTextDisplay(`Hello World!`).addActionRow([
-    Components.button(ButtonStyles.LINK, {
+    Components.linkButton({
       label: "Google It!",
       url: "https://google.com"
     }),

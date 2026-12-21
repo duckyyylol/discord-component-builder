@@ -1,25 +1,101 @@
-import { randomUUID } from "crypto";
-import { TextDisplayComponent, ComponentTypes, ButtonStyles, ButtonComponent, ThumbnailComponent, OverflowMenuComponent, SectionComponent, ThumbnailSizes, MediaGalleryItem, MediaGalleryComponent, UnfurledMediaItem, FileComponent, OverflowMenuGroup, SeparatorSpacings, SeparatorComponent, Component, ActionRowComponent, CollapsibleItem, CollapsibleComponent, MenuActionItemComponent, MenuActionItemStyles, Emoji, SectionAccessoryComponent, ActionRowChildComponent, CollapsibleItemChildComponent, BaseSelectOption, StringSelectComponent, BaseSelectComponent, SelectStyleComponentTypes, SelectDefaultOption, ChannelTypes, ChannelSelectComponent, SelectComponentsWithDefaultOption, UserSelectComponent, RoleSelectComponent, MentionableSelectComponent, TextInputStyles, TextInputComponent, LabelChildComponent, LabelComponent, FileUploadComponent, FileType, RadioGroupOption, RadioGroupComponent, CheckboxGroupOption, CheckboxGroupComponent, CheckboxComponent, ColorPickerComponent } from "../index.js";
+import {
+  APISectionAccessoryComponent,
+  APISectionComponent,
+  ButtonStyle,
+  ComponentType,
+  APIButtonComponent,
+  APITextDisplayComponent,
+  APIUnfurledMediaItem,
+  ThumbnailSize,
+  APIMediaGalleryComponent,
+  APIOverflowMenuGroup,
+  SeparatorSpacingSize,
+  APISeparatorComponent,
+  APIActionRowComponent,
+  APICollapsibleComponent,
+  MenuActionItemStyle,
+  APISelectMenuOption,
+  APISelectMenuDefaultValue,
+  ChannelType,
+  TextInputStyle,
+  APITextInputComponent,
+  APIComponentInLabel,
+  APILabelComponent,
+  APIFileUploadComponent,
+  FileUploadType,
+  APIRadioGroupComponent,
+  APICheckboxComponent,
+  APICheckboxGroupComponent,
+  APIColorPickerComponent,
+  APIChannelSelectComponent,
+  APICheckboxGroupOption,
+  APICollapsibleItem,
+  APIComponentInCollapsibleItem,
+  APIFileComponent,
+  APIMediaGalleryItem,
+  APIMentionableSelectComponent,
+  APIMenuActionItemComponent,
+  APIMenuActionItemComponentWithCustomId,
+  APIMenuActionItemComponentWithURL,
+  APIMessageComponentEmoji,
+  APIOverflowMenuComponent,
+  APIRadioGroupOption,
+  APIRoleSelectComponent,
+  APIStringSelectComponent,
+  APIThumbnailComponent,
+  APIUserSelectComponent,
+  SelectMenuDefaultValueType,
+} from "discord-api-types/v10";
+import { APIComponentInMessageActionRow } from "discord-api-types/v9";
 
 export class Components {
-  static unfurledMediaItem(url: string): UnfurledMediaItem {
+  static unfurledMediaItem(url: string): APIUnfurledMediaItem {
     return { url };
   }
 
-  static textDisplay(content: string): TextDisplayComponent {
-    return { uid: randomUUID(), type: ComponentTypes.TEXT_DISPLAY, content };
+  static textDisplay(content: string): APITextDisplayComponent {
+    return { type: ComponentType.TextDisplay, content };
   }
 
-  static button(style: ButtonStyles, data: Partial<ButtonComponent>): ButtonComponent {
-    return { uid: randomUUID(), type: ComponentTypes.BUTTON, style, ...data };
+  static button(
+    style: ButtonStyle,
+    data: Partial<APIButtonComponent>,
+  ): APIButtonComponent {
+    return {
+      type: ComponentType.Button,
+      style: style,
+      ...data,
+    } as APIButtonComponent;
+  }
+
+  static secondaryButton(
+    data: Partial<APIButtonComponent>,
+  ): APIButtonComponent {
+    return this.button(ButtonStyle.Secondary, data) as APIButtonComponent;
+  }
+
+  static primaryButton(data: Partial<APIButtonComponent>): APIButtonComponent {
+    return this.button(ButtonStyle.Primary, data) as APIButtonComponent;
+  }
+
+  static dangerButton(data: Partial<APIButtonComponent>): APIButtonComponent {
+    return this.button(ButtonStyle.Danger, data) as APIButtonComponent;
+  }
+
+  static successButton(data: Partial<APIButtonComponent>): APIButtonComponent {
+    return this.button(ButtonStyle.Success, data) as APIButtonComponent;
+  }
+
+  static linkButton(data: Partial<APIButtonComponent>): APIButtonComponent {
+    return this.button(ButtonStyle.Link, data) as APIButtonComponent;
   }
 
   static section(
-    accessory: SectionAccessoryComponent,
+    accessory: APISectionAccessoryComponent,
     content: string,
-  ): SectionComponent {
-    return {uid: randomUUID(),
-      type: ComponentTypes.SECTION,
+  ): APISectionComponent {
+    return {
+      type: ComponentType.Section,
       accessory,
       components: [this.textDisplay(content)],
     };
@@ -27,28 +103,31 @@ export class Components {
 
   static thumbnail(
     url: URL,
-    size: ThumbnailSizes = ThumbnailSizes.LARGE_RESPONSIVE,
+    size: ThumbnailSize = ThumbnailSize.LargeResponsive,
     spoiler: boolean = false,
-  ): ThumbnailComponent {
+  ): APIThumbnailComponent {
     return {
-      uid: randomUUID(), type: ComponentTypes.THUMBNAIL,
+      type: ComponentType.Thumbnail,
       media: { url: url.toString() },
       size,
       spoiler,
     };
   }
 
-
-  static mediaGallery(items: MediaGalleryItem[]): MediaGalleryComponent {
-    return { uid: randomUUID(), type: ComponentTypes.MEDIA_GALLERY, items };
+  static mediaGallery(items: APIMediaGalleryItem[]): APIMediaGalleryComponent {
+    return { type: ComponentType.MediaGallery, items };
   }
 
   static file(
-    file: UnfurledMediaItem,
+    file: APIUnfurledMediaItem,
     spoiler: boolean = false,
     name?: string | null,
-  ): FileComponent {
-    let toReturn: FileComponent = { uid: randomUUID(), type: ComponentTypes.FILE, file, spoiler };
+  ): APIFileComponent {
+    let toReturn: APIFileComponent = {
+      type: ComponentType.File,
+      file,
+      spoiler,
+    };
     if (name) toReturn.name = name;
     return toReturn;
   }
@@ -56,9 +135,9 @@ export class Components {
   static thumbnailAccessorySection(
     content: string,
     thumbnail_url: URL,
-    thumbnail_size: ThumbnailSizes = ThumbnailSizes.LARGE_RESPONSIVE,
+    thumbnail_size: ThumbnailSize = ThumbnailSize.LargeResponsive,
     spoiler: boolean = false,
-  ): SectionComponent {
+  ): APISectionComponent {
     return this.section(
       this.thumbnail(thumbnail_url, thumbnail_size, spoiler),
       content,
@@ -69,9 +148,9 @@ export class Components {
     content: string,
     button_label: string,
     button_url: URL,
-  ): SectionComponent {
+  ): APISectionComponent {
     return this.section(
-      this.button(ButtonStyles.LINK, {
+      this.linkButton({
         label: button_label,
         url: button_url.toString(),
       }),
@@ -79,70 +158,117 @@ export class Components {
     );
   }
 
-  static overflowMenuAccessorySection(content: string, groups: OverflowMenuGroup[]): SectionComponent {
-    return this.section(this.overflowMenu(groups), content)
+  static overflowMenuAccessorySection(
+    content: string,
+    groups: APIOverflowMenuGroup[],
+  ): APISectionComponent {
+    return this.section(this.overflowMenu(groups), content);
   }
 
   static separator(
-    spacing: SeparatorSpacings = SeparatorSpacings.LARGE,
+    spacing: SeparatorSpacingSize = SeparatorSpacingSize.Large,
     showDivider: boolean = true,
-  ): SeparatorComponent {
-    return { uid: randomUUID(), type: ComponentTypes.SEPARATOR, spacing, divider: showDivider };
+  ): APISeparatorComponent {
+    return { type: ComponentType.Separator, spacing, divider: showDivider };
   }
 
   static actionRow(
-    components: ActionRowChildComponent[],
-  ): ActionRowComponent {
-    return { uid: randomUUID(), type: ComponentTypes.ACTION_ROW, components };
+    components: APIComponentInMessageActionRow[],
+  ): APIActionRowComponent<APIComponentInMessageActionRow> {
+    return { type: ComponentType.ActionRow, components };
   }
 
   static collapsibleItem(
     label: string,
-    components: CollapsibleItemChildComponent[],
+    components: APIComponentInCollapsibleItem[],
     description?: string | null,
     expanded: boolean = false,
-  ): CollapsibleItem {
-    let toReturn: CollapsibleItem = { components, label, expanded };
+  ): APICollapsibleItem {
+    let toReturn: APICollapsibleItem = { components, label, expanded };
     if (description) toReturn.description = description;
     return toReturn;
   }
 
-  static collapsible(items: CollapsibleItem[]): CollapsibleComponent {
-    return { uid: randomUUID(), type: ComponentTypes.COLLAPSIBLE, items };
+  static collapsible(items: APICollapsibleItem[]): APICollapsibleComponent {
+    return { type: ComponentType.Collapsible, items };
   }
 
-  static overflowMenu(groups: OverflowMenuGroup[]): OverflowMenuComponent {
-    return { uid: randomUUID(), type: ComponentTypes.OVERFLOW_MENU, groups };
+  static overflowMenu(
+    groups: APIOverflowMenuGroup[],
+  ): APIOverflowMenuComponent {
+    return { type: ComponentType.OverflowMenu, groups };
   }
 
-  static overflowMenuGroup(components: MenuActionItemComponent[], label?: string): OverflowMenuGroup {
-    let toReturn: OverflowMenuGroup = { components };
+  static overflowMenuGroup(
+    components: APIMenuActionItemComponent[],
+    label?: string,
+  ): APIOverflowMenuGroup {
+    let toReturn: APIOverflowMenuGroup = { components };
     if (label) toReturn.label = label;
 
     return toReturn;
   }
 
-  static menuActionItem(label: string, style: MenuActionItemStyles = MenuActionItemStyles.DEFAULT, description?: string | null, url?: string | null, emoji?: Emoji | null, custom_id?: string | null, disabled: boolean = false): MenuActionItemComponent {
-    let toReturn: MenuActionItemComponent = { uid: randomUUID(), type: ComponentTypes.MENU_ACTION_ITEM, label, style, disabled };
-
-    if (description) toReturn.description = description;
-    if (custom_id) toReturn.custom_id = custom_id;
-    if (url) toReturn.url = url;
-    if (emoji) toReturn.emoji = emoji;
-
-    return toReturn;
+  static defaultMenuActionItem(
+    label: string,
+    custom_id: string,
+    description?: string | null,
+    emoji?: APIMessageComponentEmoji | null,
+    disabled: boolean = false,
+  ): APIMenuActionItemComponentWithCustomId {
+    return {
+      type: ComponentType.MenuActionItem,
+      custom_id,
+      label,
+      description,
+      emoji,
+      disabled,
+      style: MenuActionItemStyle.Default,
+    };
   }
 
-  static linkMenuActionItem(label: string, url: string, description?: string | null, emoji?: Emoji | null, disabled: boolean = false): MenuActionItemComponent {
-    return this.menuActionItem(label, MenuActionItemStyles.LINK, description, url, emoji, null, disabled);
+  static dangerMenuActionItem(
+    label: string,
+    custom_id: string,
+    description?: string | null,
+    emoji?: APIMessageComponentEmoji | null,
+    disabled: boolean = false,
+  ): APIMenuActionItemComponentWithCustomId {
+    return {
+      type: ComponentType.MenuActionItem,
+      custom_id,
+      label,
+      description,
+      emoji,
+      disabled,
+      style: MenuActionItemStyle.Danger,
+    };
+  }
+
+  static linkMenuActionItem(
+    label: string,
+    url: string,
+    description?: string | null,
+    emoji?: APIMessageComponentEmoji | null,
+    disabled: boolean = false,
+  ): APIMenuActionItemComponentWithURL {
+    return {
+      type: ComponentType.MenuActionItem,
+      style: MenuActionItemStyle.Link,
+      url,
+      label,
+      description,
+      emoji,
+      disabled,
+    };
   }
 
   static mediaGalleryItem(
     url: string,
     spoiler: boolean = false,
     description?: string | null,
-  ): MediaGalleryItem {
-    let toReturn: MediaGalleryItem = {
+  ): APIMediaGalleryItem {
+    let toReturn: APIMediaGalleryItem = {
       media: this.unfurledMediaItem(url),
       spoiler,
     };
@@ -151,10 +277,16 @@ export class Components {
     return toReturn;
   }
 
-  static selectOption(label: string, value: string, description?: string | null, emoji?: Emoji | null, is_default: boolean = false): BaseSelectOption {
-    let toReturn: BaseSelectOption = {
+  static selectOption(
+    label: string,
+    value: string,
+    description?: string | null,
+    emoji?: Emoji | null,
+    is_default: boolean = false,
+  ): APISelectMenuOption {
+    let toReturn: APISelectMenuOption = {
       label,
-      value
+      value,
     };
 
     if (description) toReturn.description = description;
@@ -164,69 +296,221 @@ export class Components {
     return toReturn;
   }
 
-  static select<T extends SelectStyleComponentTypes>(type: T, custom_id: string, options: BaseSelectOption[], placeholder?: string | null, min_values: number = 1, max_values: number = 1, required: boolean = true, disabled: boolean = false, default_values: SelectDefaultOption[] | null = [], channel_types?: ChannelTypes[] | null): BaseSelectComponent {
-    let toReturn: BaseSelectComponent = { uid: randomUUID(), type, custom_id, options, placeholder, min_values, max_values, required, disabled };
-    if (channel_types) {
-      (toReturn as ChannelSelectComponent).channel_types = channel_types;
-    }
-    if (default_values) (toReturn as SelectComponentsWithDefaultOption).default_values = default_values;
-    return toReturn;
+  static stringSelect(
+    custom_id: string,
+    options: APISelectMenuOption[],
+    placeholder?: string | null,
+    min_values: number = 1,
+    max_values: number = 1,
+    required: boolean = true,
+    disabled: boolean = false,
+  ): APIStringSelectComponent {
+    // return this.select<ComponentType.STRING_SELECT>(ComponentType.STRING_SELECT, custom_id, options, placeholder, min_values, max_values, required, disabled);
+    return {
+      type: ComponentType.StringSelect,
+      custom_id,
+      options,
+      disabled,
+      placeholder,
+      max_values,
+      min_values,
+      required,
+    };
   }
 
-  static stringSelect(custom_id: string, options: BaseSelectOption[], placeholder?: string | null, min_values: number = 1, max_values: number = 1, required: boolean = true, disabled: boolean = false): StringSelectComponent {
-    return this.select<ComponentTypes.STRING_SELECT>(ComponentTypes.STRING_SELECT, custom_id, options, placeholder, min_values, max_values, required, disabled);
+  static userSelect(
+    custom_id: string,
+    placeholder?: string | null,
+    min_values: number = 1,
+    max_values: number = 1,
+    required: boolean = true,
+    disabled: boolean = false,
+    default_values: APISelectMenuDefaultValue<SelectMenuDefaultValueType.User>[] = [],
+  ): APIUserSelectComponent {
+    return {
+      type: ComponentType.UserSelect,
+      custom_id,
+      disabled,
+      placeholder,
+      max_values,
+      min_values,
+      required,
+      default_values,
+    };
   }
 
-  static userSelect(custom_id: string, options: BaseSelectOption[], placeholder?: string | null, min_values: number = 1, max_values: number = 1, required: boolean = true, disabled: boolean = false, default_values: SelectDefaultOption[] = []): UserSelectComponent {
-    return this.select<ComponentTypes.USER_SELECT>(ComponentTypes.USER_SELECT, custom_id, options, placeholder, min_values, max_values, required, disabled, default_values);
+  static roleSelect(
+    custom_id: string,
+    placeholder?: string | null,
+    min_values: number = 1,
+    max_values: number = 1,
+    required: boolean = true,
+    disabled: boolean = false,
+    default_values: APISelectMenuDefaultValue<SelectMenuDefaultValueType.Role>[] = [],
+  ): APIRoleSelectComponent {
+    return {
+      type: ComponentType.RoleSelect,
+      custom_id,
+      disabled,
+      placeholder,
+      max_values,
+      min_values,
+      required,
+      default_values,
+    };
   }
 
-  static roleSelect(custom_id: string, options: BaseSelectOption[], placeholder?: string | null, min_values: number = 1, max_values: number = 1, required: boolean = true, disabled: boolean = false, default_values: SelectDefaultOption[] = []): RoleSelectComponent {
-    return this.select<ComponentTypes.ROLE_SELECT>(ComponentTypes.ROLE_SELECT, custom_id, options, placeholder, min_values, max_values, required, disabled, default_values);
+  static mentionableSelect(
+    custom_id: string,
+    placeholder?: string | null,
+    min_values: number = 1,
+    max_values: number = 1,
+    required: boolean = true,
+    disabled: boolean = false,
+    default_values: APISelectMenuDefaultValue<any>[] = [],
+  ): APIMentionableSelectComponent {
+    return {
+      type: ComponentType.MentionableSelect,
+      custom_id,
+      disabled,
+      placeholder,
+      max_values,
+      min_values,
+      required,
+      default_values,
+    };
   }
 
-  static mentionableSelect(custom_id: string, options: BaseSelectOption[], placeholder?: string | null, min_values: number = 1, max_values: number = 1, required: boolean = true, disabled: boolean = false, default_values: SelectDefaultOption[] = []): MentionableSelectComponent {
-    return this.select<ComponentTypes.MENTIONABLE_SELECT>(ComponentTypes.MENTIONABLE_SELECT, custom_id, options, placeholder, min_values, max_values, required, disabled, default_values);
+  static channelSelect(
+    custom_id: string,
+    placeholder?: string | null,
+    min_values: number = 1,
+    max_values: number = 1,
+    required: boolean = true,
+    disabled: boolean = false,
+    default_values: APISelectMenuDefaultValue<SelectMenuDefaultValueType.Channel>[] = [],
+    channel_types?: ChannelType[] | null,
+  ): APIChannelSelectComponent {
+    return {
+      type: ComponentType.ChannelSelect,
+      custom_id,
+      disabled,
+      placeholder,
+      max_values,
+      min_values,
+      required,
+      default_values,
+      channel_types,
+    };
   }
 
-  static channelSelect(custom_id: string, options: BaseSelectOption[], placeholder?: string | null, min_values: number = 1, max_values: number = 1, required: boolean = true, disabled: boolean = false, default_values: SelectDefaultOption[] = [], channel_types?: ChannelTypes[] | null): ChannelSelectComponent {
-    return this.select<ComponentTypes.CHANNEL_SELECT>(ComponentTypes.CHANNEL_SELECT, custom_id, options, placeholder, min_values, max_values, required, disabled, default_values, channel_types);
+  static textInput(
+    style: TextInputStyle,
+    custom_id: string,
+    min_length: number = 1,
+    max_length: number = 4000,
+    required: boolean = true,
+    value?: string | null,
+    placeholder?: string | null,
+  ): APITextInputComponent {
+    return {
+      type: ComponentType.TextInput,
+      custom_id,
+      style,
+      min_length,
+      max_length,
+      required,
+      value,
+      placeholder,
+    };
   }
 
-  static textInput(style: TextInputStyles, custom_id: string, min_length: number = 1, max_length: number = 4000, required: boolean = true, value?: string | null, placeholder?: string | null): TextInputComponent {
-    return { uid: randomUUID(), type: ComponentTypes.TEXT_INPUT, custom_id, style, min_length, max_length, required, value, placeholder };
+  static label(
+    label: string,
+    component: APIComponentInLabel,
+    description?: string | null,
+  ): APILabelComponent {
+    return { type: ComponentType.Label, label, component, description };
   }
 
-  static label(label: string, component: LabelChildComponent, description?: string | null): LabelComponent {
-    return { uid: randomUUID(), type: ComponentTypes.LABEL, label, component, description };
+  static fileUpload(
+    custom_id: string,
+    min_values: number = 1,
+    max_values: number = 1,
+    required: boolean = true,
+    file_types?: FileUploadType[] | null,
+  ): APIFileUploadComponent {
+    return {
+      type: ComponentType.FileUpload,
+      custom_id,
+      min_values,
+      max_values,
+      required,
+      file_types,
+    };
   }
 
-  static fileUpload(custom_id: string, min_values: number = 1, max_values: number = 1, required: boolean = true, file_types?: FileType[] | null): FileUploadComponent {
-    return { uid: randomUUID(), type: ComponentTypes.FILE_UPLOAD, custom_id, min_values, max_values, required, file_types };
-  }
-
-  static radioOption(label: string, value: string, description?: string | null, is_default: boolean = false): RadioGroupOption {
+  static radioOption(
+    label: string,
+    value: string,
+    description?: string | null,
+    is_default: boolean = false,
+  ): APIRadioGroupOption {
     return { label, value, description, default: is_default };
   }
 
-  static checkboxOption(label: string, value: string, description?: string | null, is_default: boolean = false): CheckboxGroupOption {
+  static checkboxOption(
+    label: string,
+    value: string,
+    description?: string | null,
+    is_default: boolean = false,
+  ): APICheckboxGroupOption {
     return { label, value, description, default: is_default };
   }
 
-  static radioGroup(custom_id: string, options: RadioGroupOption[], required: boolean = true): RadioGroupComponent {
-    return { uid: randomUUID(), type: ComponentTypes.RADIO_GROUP, custom_id, options, required };
+  static radioGroup(
+    custom_id: string,
+    options: APIRadioGroupOption[],
+    required: boolean = true,
+  ): APIRadioGroupComponent {
+    return { type: ComponentType.RadioGroup, custom_id, options, required };
   }
 
-  static checkbox(custom_id: string, is_default: boolean = false): CheckboxComponent {
-    return { uid: randomUUID(), type: ComponentTypes.CHECKBOX, custom_id, default: is_default };
+  static checkbox(
+    custom_id: string,
+    is_default: boolean = false,
+  ): APICheckboxComponent {
+    return { type: ComponentType.Checkbox, custom_id, default: is_default };
   }
 
-  static checkboxGroup(custom_id: string, options: CheckboxGroupOption[], min_values: number = 1, max_values: number = 1, required: boolean = true): CheckboxGroupComponent {
-    return { uid: randomUUID(), type: ComponentTypes.CHECKBOX_GROUP, custom_id, options, min_values, max_values, required };
+  static checkboxGroup(
+    custom_id: string,
+    options: APICheckboxGroupOption[],
+    min_values: number = 1,
+    max_values: number = 1,
+    required: boolean = true,
+  ): APICheckboxGroupComponent {
+    return {
+      type: ComponentType.CheckboxGroup,
+      custom_id,
+      options,
+      min_values,
+      max_values,
+      required,
+    };
   }
 
   // blurple my beloved
-  static colorPicker(custom_id: string, required: boolean = true, default_color: number = 0x7289DA): ColorPickerComponent {
-    return { uid: randomUUID(), type: ComponentTypes.COLOR_PICKER, custom_id, required, default: default_color };
+  static colorPicker(
+    custom_id: string,
+    required: boolean = true,
+    default_color: number = 0x7289da,
+  ): APIColorPickerComponent {
+    return {
+      type: ComponentType.ColorPicker,
+      custom_id,
+      required,
+      default: default_color,
+    };
   }
 }
