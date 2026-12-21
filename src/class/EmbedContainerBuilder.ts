@@ -1,34 +1,24 @@
-import { randomUUID } from "crypto";
-import {
-  ActionRowChildComponent,
-  ButtonStyles,
-  CollapsibleItem,
-  Component,
-  ComponentTypes,
-  ContainerComponent,
-  MediaGalleryItem,
-  MetaData,
-  OverflowMenuGroup,
-  PartialWebhookPayload,
-  SeparatorSpacings,
-  ThumbnailSizes,
-  UnfurledMediaItem,
-} from "../component.types.js";
 import { Components } from "./Components.js";
+import { APIUnfurledMediaItem, ComponentType, ThumbnailSize } from "discord-api-types/v10";
+import { APICollapsibleItem, APIComponentInContainer, APIComponentInMessageActionRow, APIContainerComponent, APIMediaGalleryItem, APIOverflowMenuGroup, RESTPostAPIWebhookWithTokenJSONBody, SeparatorSpacingSize } from "discord-api-types/v9";
+
+export interface MetaData {
+  component: APIContainerComponent;
+}
 
 export class EmbedContainerBuilder {
   data: MetaData;
 
   constructor() {
     this.data = {
-      component: { type: ComponentTypes.CONTAINER, uid: randomUUID(), components: [] },
+      component: { type: ComponentType.Container, components: [] },
     };
   }
 
   private getWebhookPayload(
     username: string = "Component Builder Test",
     avatar_url: string = "https://files.ducky.wiki/share/public_assets/ducky/icons/Ducky_Transparent_Square.png",
-  ): PartialWebhookPayload {
+  ): RESTPostAPIWebhookWithTokenJSONBody {
     return {
       flags: 1 << 15,
       components: [this.data.component],
@@ -41,7 +31,7 @@ export class EmbedContainerBuilder {
     return this.data;
   }
 
-  private getContainer(): ContainerComponent {
+  private getContainer(): APIContainerComponent {
     return this.getData().component;
   }
 
@@ -72,7 +62,7 @@ export class EmbedContainerBuilder {
     container.components = [
       ...container.components,
       Components.actionRow([
-        Components.button(ButtonStyles.LINK, { label, url: url.toString() })
+        Components.linkButton({ label, url: url.toString() })
       ])
     ];
     this.data.component = container;
@@ -113,7 +103,7 @@ export class EmbedContainerBuilder {
   addThumbnailAccessorySection(
     content: string,
     thumbnail_url: URL,
-    thumbnail_size: ThumbnailSizes = ThumbnailSizes.LARGE_RESPONSIVE,
+    thumbnail_size: ThumbnailSize = ThumbnailSize.LargeResponsive,
     spoiler: boolean = false,
   ): EmbedContainerBuilder {
     let container = this.getContainer();
@@ -139,7 +129,7 @@ export class EmbedContainerBuilder {
    */
   addOverflowMenuAccessorySection(
     content: string,
-    groups: OverflowMenuGroup[],
+    groups: APIOverflowMenuGroup[],
   ): EmbedContainerBuilder {
     let container = this.getContainer();
     container.components = [
@@ -158,7 +148,7 @@ export class EmbedContainerBuilder {
    * @returns The current builder
    */
   addSeparator(
-    spacing: SeparatorSpacings = SeparatorSpacings.LARGE,
+    spacing: SeparatorSpacingSize = SeparatorSpacingSize.Large,
     showDivider: boolean = true,
   ): EmbedContainerBuilder {
     let container = this.getContainer();
@@ -176,7 +166,7 @@ export class EmbedContainerBuilder {
    * @param media The media to add to the gallery, up to 10
    * @returns The current builder
    */
-  addMediaGallery(media: MediaGalleryItem[]): EmbedContainerBuilder {
+  addMediaGallery(media: APIMediaGalleryItem[]): EmbedContainerBuilder {
     let container = this.getContainer();
     container.components = [
       ...container.components,
@@ -195,7 +185,7 @@ export class EmbedContainerBuilder {
    * @returns The current builder
    */
   addFile(
-    file: UnfurledMediaItem,
+    file: APIUnfurledMediaItem,
     spoiler: boolean = false,
     name?: string,
   ): EmbedContainerBuilder {
@@ -215,7 +205,7 @@ export class EmbedContainerBuilder {
    * @returns The current builder
    */
   addActionRow(
-    components: ActionRowChildComponent[],
+    components: APIComponentInMessageActionRow[],
   ): EmbedContainerBuilder {
     let container = this.getContainer();
     container.components = [
@@ -232,7 +222,7 @@ export class EmbedContainerBuilder {
    * @param items The items to be added to the collapsible
    * @returns The current builder
    */
-  addCollapsible(items: CollapsibleItem[]): EmbedContainerBuilder {
+  addCollapsible(items: APICollapsibleItem[]): EmbedContainerBuilder {
     let container = this.getContainer();
     container.components = [
       ...container.components,
@@ -286,7 +276,7 @@ export class EmbedContainerBuilder {
    * @param components A list of components of any type to be added to the container
    * @returns The current builder
    */
-  addComponents(...components: Component<any>[]): EmbedContainerBuilder {
+  addComponents(...components: APIComponentInContainer[]): EmbedContainerBuilder {
     let container = this.getContainer();
     container.components = [...container.components, ...components];
     this.data.component = container;
@@ -317,7 +307,7 @@ export class EmbedContainerBuilder {
       let pl = null;
 
       if (send_as_message) {
-        pl = { flags: payload.flags, components: (payload.components[0] as ContainerComponent).components };
+        pl = { flags: payload.flags, components: (payload.components[0] as APIContainerComponent).components };
       } else pl = payload;
 
       if(pl) await fetch(u, {
