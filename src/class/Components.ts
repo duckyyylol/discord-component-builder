@@ -281,7 +281,7 @@ export class Components {
     label: string,
     value: string,
     description?: string | null,
-    emoji?: Emoji | null,
+    emoji?: APIMessageComponentEmoji | null,
     is_default: boolean = false,
   ): APISelectMenuOption {
     let toReturn: APISelectMenuOption = {
