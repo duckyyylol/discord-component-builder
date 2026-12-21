@@ -45,8 +45,8 @@ import {
   APIThumbnailComponent,
   APIUserSelectComponent,
   SelectMenuDefaultValueType,
+  APIComponentInMessageActionRow
 } from "discord-api-types/v10";
-import { APIComponentInMessageActionRow } from "discord-api-types/v9";
 
 export class Components {
   static unfurledMediaItem(url: string): APIUnfurledMediaItem {

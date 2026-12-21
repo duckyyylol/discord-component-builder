@@ -1,6 +1,5 @@
 import { Components } from "./Components.js";
-import { APIUnfurledMediaItem, ComponentType, ThumbnailSize } from "discord-api-types/v10";
-import { APICollapsibleItem, APIComponentInContainer, APIComponentInMessageActionRow, APIContainerComponent, APIMediaGalleryItem, APIOverflowMenuGroup, RESTPostAPIWebhookWithTokenJSONBody, SeparatorSpacingSize } from "discord-api-types/v9";
+import { APIUnfurledMediaItem, ComponentType, ThumbnailSize, APICollapsibleItem, APIComponentInContainer, APIComponentInMessageActionRow, APIContainerComponent, APIMediaGalleryItem, APIOverflowMenuGroup, RESTPostAPIWebhookWithTokenJSONBody, SeparatorSpacingSize } from "discord-api-types/v10";
 
 export interface MetaData {
   component: APIContainerComponent;

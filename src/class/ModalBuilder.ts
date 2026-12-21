@@ -1,6 +1,5 @@
-import { APIModalInteractionResponse, APIModalInteractionResponseCallbackComponent, APIModalInteractionResponseCallbackData, APISelectMenuDefaultValue, APISelectMenuOption, SelectMenuDefaultValueType } from "discord-api-types/v9";
 import { Components } from "./Components.js";
-import { APICheckboxGroupOption, APIRadioGroupOption, ChannelType, FileUploadType, TextInputStyle } from "discord-api-types/v10";
+import { APICheckboxGroupOption, APIRadioGroupOption, ChannelType, FileUploadType, TextInputStyle, APIModalInteractionResponse, APIModalInteractionResponseCallbackComponent, APIModalInteractionResponseCallbackData, APISelectMenuDefaultValue, APISelectMenuOption, SelectMenuDefaultValueType } from "discord-api-types/v10";
 
 export class ModalBuilder {
   data: APIModalInteractionResponse;
