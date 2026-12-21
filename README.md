@@ -39,16 +39,16 @@ npm install discord-component-builder
 
 Example Snippet
 ```ts
-import { EmbedContainerBuilder, Components, ButtonStyles } from "discord-component-builder";
+import { EmbedContainerBuilder, Components } from "discord-component-builder";
 
 // Create the container and set the accent color to beautiful blurple
 const container = new EmbedContainerBuilder().setAccentColor(0x7289da);
 
 // Add on a text display component and a link button to the container
 container.addTextDisplay(`Hello World!`).addActionRow([
-  Components.button(ButtonStyles.LINK, { 
-    label: "Google It!", 
-    url: "https://google.com" 
+  Components.linkButton({
+    label: "Google It!",
+    url: "https://google.com"
   })
 ]);
 
