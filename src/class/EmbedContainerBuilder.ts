@@ -324,7 +324,7 @@ export class EmbedContainerBuilder {
    * Strip all components from the parent container to send as a plain message
    * @returns A list of components stripped from the container
    */
-  getComponents(): Component<any>[] {
+  getComponents(): APIComponentInContainer[] {
     return this.data.component.components;
   }
 
@@ -332,7 +332,7 @@ export class EmbedContainerBuilder {
    * Obtain a valid JSON payload containing only the container
    * @returns A finalized object consisting of the container and its child components
    */
-  buildContainer(): ContainerComponent {
+  buildContainer(): APIContainerComponent {
     return this.data.component;
   }
 
