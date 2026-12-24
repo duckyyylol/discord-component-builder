@@ -14,6 +14,11 @@ export class ModalBuilder {
     return this;
   }
 
+  addTextDisplay(content: string): ModalBuilder {
+    this.data.data.components = [...this.getComponents(), Components.textDisplay(content)];
+    return this;
+  }
+
   addRoleSelect(custom_id: string, label: string, description?: string | null, placeholder?: string | null, min_values: number = 1, max_values: number = 1, required: boolean = true, disabled: boolean = false, default_values: APISelectMenuDefaultValue<SelectMenuDefaultValueType.Role>[] = []): ModalBuilder {
     const parent = Components.label(label, Components.roleSelect (custom_id, placeholder, min_values, max_values, required, disabled, default_values), description);
     this.data.data.components = [...this.getComponents(), parent];

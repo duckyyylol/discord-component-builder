@@ -5,6 +5,7 @@ import Discord, {
   SeparatorSpacing,
 } from "disgroove";
 import * as _ from "../../src/index.js";
+import { APIModalInteractionResponseCallbackData } from "discord-api-types/v10";
 
 const env = process.env as any;
 
@@ -51,7 +52,7 @@ async function replyContentOnly(
 async function showModal(
   interaction: Discord.Interaction,
   client: Discord.Client,
-  modal: _.ModalData | _.ModalBuilder,
+  modal: APIModalInteractionResponseCallbackData | _.ModalBuilder,
 ) {
   if (modal instanceof _.ModalBuilder) modal = modal.buildModal();
 
@@ -135,10 +136,12 @@ client.once("interactionCreate", async (interaction) => {
   }
 
   if (interaction.type === Discord.InteractionType.MessageComponent) {
-    console.log(interaction.data)
+    console.log(interaction.data, interaction.user?.username)
     if (interaction.data?.customId === "open-example-modal") {
       try {
         const modal = new _.ModalBuilder("Example Modal", "example-modal");
+        modal.addTextDisplay(`## Text Display`)
+        modal.addTextDisplay(`Text displays in modals. fancy :)`)
         modal.addStringSelect(
           "ding-dong",
           "Which one strikes your fancy?",
